@@ -26,22 +26,23 @@
   <p id="msg"></p>
   <div id="box" hidden>
     <code id="code"></code>
-    <button id="copy" type="button">Copy the code</button>
+    <button id="copy" type="button">Copy</button>
   </div>
   <p id="note"></p>
 </main>
 <script>
   var q = new URLSearchParams(location.search);
   var code = q.get("code"), error = q.get("error");
+  var shown = location.search.replace(/^\?/, "");
   var msg = document.getElementById("msg"), note = document.getElementById("note");
   if (error) {
     msg.textContent = "The bank reported an error: " + error + ". Close this page and start again in FourmiFi.";
   } else if (code) {
-    msg.textContent = "Copy this code and paste it into FourmiFi. It works once and means nothing without the application's private key.";
-    document.getElementById("code").textContent = code;
+    msg.textContent = "Copy this text and paste it into FourmiFi. The code works once and means nothing without the application's private key.";
+    document.getElementById("code").textContent = shown;
     document.getElementById("box").hidden = false;
     document.getElementById("copy").onclick = function () {
-      navigator.clipboard.writeText(code).then(function () { note.textContent = "Copied."; });
+      navigator.clipboard.writeText(shown).then(function () { note.textContent = "Copied."; });
     };
   } else {
     msg.textContent = "Nothing to show. This page is the return address of a bank authorisation started from FourmiFi.";
